@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #12302a;
+  --color-deep: #0e2621;
+  --color-bone: #efeae0;
+  --color-brass: #c9a24b;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-forest); color: var(--color-bone); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* Фото підключаються з client/public/images/. Якщо файлу немає, лишається градієнт. */
+.hero-bg {
+  background-image:
+    linear-gradient(180deg, rgba(14,38,33,.55) 0%, rgba(14,38,33,.78) 65%, #12302a 100%),
+    url('/images/hero.jpg'),
+    radial-gradient(circle at 70% 20%, #2f6554, #0e2621 70%);
+  background-size: cover;
+  background-position: center;
+}
+.services-bg {
+  background-image:
+    linear-gradient(0deg, rgba(14,38,33,.35), rgba(14,38,33,.1)),
+    url('/images/services.jpg'),
+    linear-gradient(160deg, #1d4a3d, #0e2621);
+  background-size: cover;
+  background-position: center;
+}
+.booking-bg {
+  background-image:
+    linear-gradient(180deg, #12302a 0%, rgba(14,38,33,.7) 25%, rgba(14,38,33,.82) 100%),
+    url('/images/booking.jpg'),
+    radial-gradient(circle at 30% 30%, #2f6554, #0e2621 70%);
+  background-size: cover;
+  background-position: center;
+}
+.glass { background: rgba(14,38,33,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+.pole {
+  background: repeating-linear-gradient(45deg, #8c2a36 0 14px, #efeae0 14px 28px, #2b4a7a 28px 42px);
+  background-size: 60px 60px;
+  animation: pole 6s linear infinite;
+}
+@keyframes pole { to { background-position: 0 60px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pole { animation: none; }
+  html { scroll-behavior: auto; }
+}
